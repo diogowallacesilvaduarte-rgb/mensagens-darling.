@@ -1,0 +1,94 @@
+# mensagens-darling.<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mensagem do seu Darling</title>
+<style>
+  /* Fundo estrelado */
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: radial-gradient(#0d1b2a, #000);
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* Estrelas */
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 2s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from {opacity: 0.2;}
+    to {opacity: 1;}
+  }
+
+  /* Botão */
+  button {
+    padding: 15px 25px;
+    margin-top: 20px;
+    font-size: 18px;
+    background-color: #ff5c8d;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  /* Mensagem */
+  #message {
+    font-size: 24px;
+    max-width: 600px;
+  }
+</style>
+</head>
+<body>
+
+<div id="message">Clique no botão para receber uma mensagem do seu darling 💖</div>
+<button onclick="newMessage()">Clique aqui para receber uma mensagem de seu darling</button>
+
+<script>
+  // Lista de mensagens reconfortantes
+  const messages = [
+    "Vidinha, eu sei que está passando por um momento ruim, mas eu sempre estarei com você 💕",
+    "Eu te amo demais, entendo sua dor e estou aqui para você 💖",
+    "Mesmo nos dias difíceis, lembre-se que você nunca está sozinha 🌟",
+    "Seu coração é forte, e juntos vamos superar tudo ❤️",
+    "Respira fundo, meu amor. Estou aqui segurando sua mão 🫶"
+  ];
+
+  function newMessage() {
+    const msg = messages[Math.floor(Math.random() * messages.length)];
+    document.getElementById('message').innerText = msg;
+  }
+
+  // Criar estrelas aleatórias
+  for(let i=0; i<100; i++){
+    let star = document.createElement('div');
+    star.classList.add('star');
+    star.style.width = star.style.height = Math.random() * 3 + 1 + 'px';
+    star.style.top = Math.random() * window.innerHeight + 'px';
+    star.style.left = Math.random() * window.innerWidth + 'px';
+    star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+    document.body.appendChild(star);
+  }
+</script>
+
+</body>
+</html>
